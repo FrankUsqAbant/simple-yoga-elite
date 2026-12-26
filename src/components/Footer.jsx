@@ -6,7 +6,8 @@ export default function Footer() {
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
         <Logo size={30} />
         <p style={{ color: 'var(--color-text-dim)', fontSize: '0.85rem' }}>
-          &copy; {new Date().getFullYear()} SimpleYogaElite
+          &copy; {new Date().getFullYear()} SimpleYogaElite · Estudio de muestra ·{' '}
+          <a href="https://frank-abanto.pages.dev/" target="_blank" rel="noopener" className="footer-credit">Diseño y código: Frank Abanto</a>
         </p>
       </div>
     </footer>

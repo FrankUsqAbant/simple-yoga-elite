@@ -19,6 +19,13 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
     <>
       <nav className={`navbar-wellness ${scrolled ? 'scrolled' : ''}`}>
@@ -36,7 +43,8 @@ export default function Header() {
             <button
               className="mobile-toggle"
               onClick={() => setOpen(!open)}
-              aria-label="Abrir menú"
+              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={open}
               style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#fff', padding: '6px' }}
             >
               {open ? <X size={28} /> : <Menu size={28} />}

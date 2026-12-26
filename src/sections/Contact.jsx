@@ -6,7 +6,7 @@ const PHONE = '+593 9 8765 4321';
 const items = [
   { icon: Mail, text: EMAIL, href: `mailto:${EMAIL}` },
   { icon: Phone, text: PHONE, href: `tel:${PHONE.replace(/\s/g, '')}` },
-  { icon: Clock, text: 'Lun - Vie 06:30 - 20:30 · Sáb y Dom 08:00 - 15:00' },
+  { icon: Clock, text: 'horario', hours: ['Lun a vie 06:30 – 20:30', 'Sáb y dom 08:00 – 15:00'] },
 ];
 
 export default function Contact() {
@@ -18,11 +18,13 @@ export default function Contact() {
         </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', alignItems: 'center', marginBottom: '2.6rem', color: 'var(--color-text-muted)' }}>
           {items.map((it) => {
-            const { text, href } = it;
+            const { text, href, hours } = it;
             return (
             <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.95rem' }}>
               <it.icon size={16} color="var(--color-gold-light)" />
-              {href ? <a href={href} style={{ color: 'inherit', textDecoration: 'none' }}>{text}</a> : text}
+              {href ? <a href={href} style={{ color: 'inherit', textDecoration: 'none' }}>{text}</a> : (
+                <span className="contact-hours">{hours.map((h) => <span key={h}>{h}</span>)}</span>
+              )}
             </div>
             );
           })}

@@ -2,11 +2,11 @@ export default function Sanctuary() {
   return (
     <section id="santuario" className="section-padding">
       <div className="container">
-        <div className="zen-card" style={{ padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', alignItems: 'stretch', minHeight: '440px', overflow: 'hidden' }}>
+        <div className="zen-card" style={{ padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', alignItems: 'stretch', minHeight: '440px', overflow: 'hidden' }}>
           <div style={{ position: 'relative', minHeight: '300px' }}>
             <img
               src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=70&w=900&auto=format&fit=crop"
-              alt="Interior del santuario"
+              alt="Grupo en postura del árbol durante una clase junto al mar"
               loading="lazy"
               decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
